@@ -17,10 +17,10 @@ export const GitHubButton = () => {
         <TooltipTrigger asChild>
           <Button variant="outline" size="icon">
             <Link
-              href="https://github.com/DannyDorito/arma-reforger-config-shad"
+              href="https://github.com/JohnAllis0n/arma-reforger-config-shad"
               rel="noopener noreferrer"
               target="_blank"
-              aria-label="Link to Danny Dorito's GitHub"
+              aria-label="Link to JohnAllis0n's GitHub"
             >
               <CodeXml className="h-[1.2rem] w-[1.2rem]"></CodeXml>
               <span className="sr-only">Link to GitHub Repo</span>

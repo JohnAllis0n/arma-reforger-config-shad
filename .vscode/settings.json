@@ -1,7 +1,3 @@
 {
-  "cSpell.words": ["CAH", "Reforger"],
-  "sonarlint.connectedMode.project": {
-    "connectionId": "dannydorito",
-    "projectKey": "DannyDorito_arma-reforger-config-shad"
-  }
+  "cSpell.words": ["CAH", "Reforger"]
 }
