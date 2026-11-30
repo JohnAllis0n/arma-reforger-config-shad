@@ -7,7 +7,7 @@ import { EditorInput } from "@/components/ui/custom-input/editor-input";
 import { MultiSelectInput } from "@/components/ui/custom-input/multiselect-input";
 import { PasswordInput } from "@/components/ui/custom-input/password-input";
 import { SwitchInput } from "@/components/ui/custom-input/switch-input";
-import { Game, Platform } from "@/types/Config";
+import { Game, Platform, platformsFor } from "@/types/Config";
 import { AllScenarios } from "@/types/OfficialScenarios";
 import { SupportedPlatforms } from "@/types/SupportedPlatforms";
 import { SelectInput } from "../ui/custom-input/select-input";
@@ -184,7 +184,11 @@ export const GameTable = (props: GameTableProps) => {
         change={(v) =>
           props.setConfig({
             ...props.config,
-            game: { ...props.config.game, crossPlatform: v },
+            game: {
+              ...props.config.game,
+              crossPlatform: v,
+              supportedPlatforms: platformsFor(v),
+            },
           })
         }
         buttons={[
@@ -196,6 +200,7 @@ export const GameTable = (props: GameTableProps) => {
                 game: {
                   ...props.config.game,
                   crossPlatform: new Game().crossPlatform,
+                  supportedPlatforms: new Game().supportedPlatforms,
                 },
               })
             }

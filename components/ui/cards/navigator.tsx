@@ -1,142 +1,76 @@
 "use client";
 
-import { Routes } from "@/types/Routes";
+import { Route, Routes } from "@/types/Routes";
 import { NavigatorProps } from "../../props/NavigatorProps";
+import { Tabs, TabsList, TabsTrigger } from "../tabs";
 import {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbSeparator,
-  BreadcrumbEllipsis,
-  BreadcrumbPage,
-} from "../breadcrumb";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../dropdown-menu";
-import { Fragment, useState } from "react";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "../drawer";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../select";
 import { Button } from "../button";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export const Navigator = (props: NavigatorProps) => {
-  const currentFormatting = (page: string) =>
-    props.current === page ? "text-foreground underline" : "";
-
-  const [open, setOpen] = useState(false);
-
-  const isDesktop = useIsMobile();
-
-  const ITEMS_TO_DISPLAY = 3;
+  const index = Routes.indexOf(props.current);
+  const previous = index > 0 ? Routes[index - 1] : undefined;
+  const next = index < Routes.length - 1 ? Routes[index + 1] : undefined;
 
   return (
-    <Breadcrumb className="flex justify-evenly p-6">
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink
-            className="cursor-pointer"
-            onClick={() => props.setCurrent("Base")}
-          >
-            <h2 className={currentFormatting("Base")}>Base</h2>
-          </BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        {Routes.length > ITEMS_TO_DISPLAY ? (
-          <>
-            <BreadcrumbItem>
-              {isDesktop ? (
-                <DropdownMenu open={open} onOpenChange={setOpen}>
-                  <DropdownMenuTrigger
-                    className="flex items-center gap-1"
-                    aria-label="Toggle menu"
-                  >
-                    <BreadcrumbEllipsis className="h-4 w-4" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start">
-                    {Routes.slice(1, -2).map((item, index) => (
-                      <DropdownMenuItem
-                        key={`${index}-dd`}
-                        onClick={() => props.setCurrent(item)}
-                      >
-                        <h2
-                          className={currentFormatting(item)}
-                          key={`${index}-item`}
-                        >
-                          {item}
-                        </h2>
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              ) : (
-                <Drawer open={open} onOpenChange={setOpen}>
-                  <DrawerTrigger aria-label="Toggle Menu">
-                    <BreadcrumbEllipsis className="h-4 w-4" />
-                  </DrawerTrigger>
-                  <DrawerContent>
-                    <DrawerHeader className="text-left">
-                      <DrawerTitle>Navigate to</DrawerTitle>
-                      <DrawerDescription>
-                        Select a page to navigate to.
-                      </DrawerDescription>
-                    </DrawerHeader>
-                    <div className="grid gap-1 px-4">
-                      {Routes.slice(1, -2).map((item, index) => (
-                        <h2
-                          key={`${index}-drawer`}
-                          className={currentFormatting(item)}
-                          onClick={() => props.setCurrent(item)}
-                        >
-                          {item}
-                        </h2>
-                      ))}
-                    </div>
-                    <DrawerFooter className="pt-4">
-                      <DrawerClose asChild>
-                        <Button variant="outline">Close</Button>
-                      </DrawerClose>
-                    </DrawerFooter>
-                  </DrawerContent>
-                </Drawer>
-              )}
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-          </>
-        ) : null}
-        {Routes.slice(-ITEMS_TO_DISPLAY + 1).map((item, index) => (
-          <Fragment key={`${index}-${item}`}>
-            <BreadcrumbItem
-              key={`${index}-display`}
-              onClick={() => props.setCurrent(item)}
-              className={currentFormatting(item)}
-            >
-              <BreadcrumbPage
-                key={`${index}-page`}
-                className={`max-w-20 md:max-w-none cursor-pointer ${currentFormatting(
-                  item
-                )}`}
-              >
-                {item}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-            {item !== Routes[Routes.length - 1] && (
-              <BreadcrumbSeparator key={`${index}-separator`} />
-            )}
-          </Fragment>
-        ))}
-      </BreadcrumbList>
-    </Breadcrumb>
+    <nav aria-label="Config sections" className="pb-6">
+      {/* Desktop: every section visible as a tab */}
+      <Tabs
+        value={props.current}
+        onValueChange={(v) => props.setCurrent(v as Route)}
+        className="hidden md:flex"
+      >
+        <TabsList className="h-auto w-full flex-wrap">
+          {Routes.map((route) => (
+            <TabsTrigger key={route} value={route} className="cursor-pointer">
+              {route}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
+
+      {/* Mobile: section picker with previous / next */}
+      <div className="flex items-center gap-2 md:hidden">
+        <Button
+          variant="outline"
+          size="icon"
+          disabled={!previous}
+          onClick={() => previous && props.setCurrent(previous)}
+          aria-label={previous ? `Previous: ${previous}` : "Previous"}
+        >
+          <ChevronLeft />
+        </Button>
+        <Select
+          value={props.current}
+          onValueChange={(v) => props.setCurrent(v as Route)}
+        >
+          <SelectTrigger className="flex-1" aria-label="Config section">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {Routes.map((route, i) => (
+              <SelectItem key={route} value={route}>
+                {`${i + 1}. ${route}`}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Button
+          variant="outline"
+          size="icon"
+          disabled={!next}
+          onClick={() => next && props.setCurrent(next)}
+          aria-label={next ? `Next: ${next}` : "Next"}
+        >
+          <ChevronRight />
+        </Button>
+      </div>
+    </nav>
   );
 };

@@ -1,5 +1,7 @@
+import { Route } from "@/types/Routes";
+
 export interface NavigatorProps
 {
-  current: string;
-  setCurrent: ( r: string ) => void;
+  current: Route;
+  setCurrent: ( r: Route ) => void;
 }

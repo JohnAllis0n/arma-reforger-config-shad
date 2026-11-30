@@ -17,7 +17,8 @@ import { GitHubButton } from "../buttons/github-button";
 import { useState } from "react";
 import { ThemeToggle } from "../../theme-toggle";
 import { UploadCardProps } from "../../props/UploadCardProps";
-import { Config } from "@/types/Config";
+import { Config, normalizeConfig } from "@/types/Config";
+import { cardClass } from "@/lib/layout";
 import { useTheme } from "next-themes";
 import {
   Tooltip,
@@ -78,7 +79,7 @@ export const UploadCard = (props: UploadCardProps) => {
       const reader = new FileReader();
       reader.addEventListener("load", (event) => {
         const result = event.target?.result as string;
-        const obj = JSON.parse(result) as Config;
+        const obj = normalizeConfig(JSON.parse(result) as Config);
         props.setConfig(obj);
       });
       reader.readAsText(props.file);
@@ -104,7 +105,7 @@ export const UploadCard = (props: UploadCardProps) => {
   };
 
   return (
-    <Card>
+    <Card className={cardClass}>
       <CardHeader>
         <CardTitle>ARMA Reforger Server Config Editor</CardTitle>
         <CardDescription>

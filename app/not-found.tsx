@@ -18,10 +18,12 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
+import { cardClass, pageClass } from "@/lib/layout";
+
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-evenly p-24">
-      <Card className="w-fit">
+    <div className={pageClass}>
+      <Card className={cardClass}>
         <CardHeader>
           <CardTitle className="scroll-m-20 text-2xl font-extrabold tracking-tight lg:text-2xl">
             Not Found

@@ -368,22 +368,23 @@ export const GamePropertiesTable = (props: GamePropertiesTableProps) => {
         name="Mission Header"
         id="gameProperties.missionHeader"
         parameter={JSON.stringify(
-          props.config.game?.gameProperties.missionHeader,
+          props.config.game?.gameProperties?.missionHeader ?? {},
           undefined,
           4
         )}
-        change={(v) =>
+        change={(v) => {
+          if (typeof v !== "object" || v === null || Array.isArray(v)) return;
           props.setConfig({
             ...props.config,
             game: {
               ...props.config.game,
               gameProperties: {
                 ...props.config.game?.gameProperties,
-                missionHeader: v,
+                missionHeader: v as Record<string, unknown>,
               },
             },
-          })
-        }
+          });
+        }}
         buttons={[
           <ResetButton
             key="gameProperties.missionHeader-reset"

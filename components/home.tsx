@@ -3,6 +3,8 @@
 import { Loading } from "@/components/loading";
 import { Config } from "@/types/Config";
 import dynamic from "next/dynamic";
+import { pageClass } from "@/lib/layout";
+
 import { useState } from "react";
 
 const EditorCard = dynamic(
@@ -35,7 +37,7 @@ export const Home = () => {
   return (
     <>
       {Object.keys(config).length === 0 ? (
-        <main className={`flex min-h-screen items-center justify-evenly pt-12 pb-12`}>
+        <main className={pageClass}>
           <UploadCard
             setConfig={setConfig}
             setFile={setFile}
@@ -44,7 +46,7 @@ export const Home = () => {
           />
         </main>
       ) : (
-        <main className={`flex min-h-screen justify-evenly pt-12 pb-12`}>
+        <main className={pageClass}>
           <EditorCard
             config={config}
             fileName={fileName}

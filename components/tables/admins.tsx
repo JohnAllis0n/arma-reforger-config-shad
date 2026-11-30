@@ -5,6 +5,7 @@ import { AddButton } from "@/components/ui/buttons/add-button";
 import { DeleteButton } from "@/components/ui/buttons/delete-button";
 import { HelpButton } from "@/components/ui/buttons/help-button";
 import { EditorInput } from "@/components/ui/custom-input/editor-input";
+import { MaxAdmins } from "@/types/Config";
 import { NamedAdmin } from "@/types/NamedAdmin";
 import { useEffect, useState } from "react";
 
@@ -47,6 +48,8 @@ export const AdminTable = (props: AdminTableProps) => {
   };
 
   const addAdmin = async () => {
+    if (newAdmin.trim() === "") return;
+    if ((props.config.game?.admins?.length ?? 0) >= MaxAdmins) return;
     const admins = [...(props.config.game?.admins ?? []), newAdmin];
     props.setConfig({
       ...props.config,
@@ -89,6 +92,7 @@ export const AdminTable = (props: AdminTableProps) => {
 
   useEffect(() => {
     if (useAdminService) getCurrentAdminNames();
+    // Only resolve names once, when the page opens.
   }, []);
 
   return (
@@ -137,7 +141,11 @@ export const AdminTable = (props: AdminTableProps) => {
       })}
       <EditorInput
         key={`Admin-New`}
-        name={`New Admin`}
+        name={
+          (props.config.game?.admins?.length ?? 0) >= MaxAdmins
+            ? `New Admin (limit of ${MaxAdmins} reached)`
+            : `New Admin (${props.config.game?.admins?.length ?? 0}/${MaxAdmins})`
+        }
         parameter={newAdmin}
         change={(v) => setNewAdmin(v)}
         buttons={[

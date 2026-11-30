@@ -10,6 +10,8 @@ import { Loading } from "../../loading";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Navigator } from "./navigator";
+import { Route } from "@/types/Routes";
+import { cardClass } from "@/lib/layout";
 import {
   Tooltip,
   TooltipContent,
@@ -36,13 +38,13 @@ export const EditorCard = (props: EditorCardProps) => {
         });
         FileSaver.saveAs(blob, props.fileName);
       }
-    } catch (e) {}
+    } catch {}
   };
 
-  const [current, setCurrent] = useState<string>("Base");
+  const [current, setCurrent] = useState<Route>("Network");
 
   return (
-    <Card>
+    <Card className={cardClass}>
       <CardHeader>
         <CardTitle className="scroll-m-20 font-extrabold text-center">
           ARMA Reforger Server Config Editor

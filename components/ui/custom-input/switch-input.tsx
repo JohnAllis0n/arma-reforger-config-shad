@@ -1,6 +1,6 @@
 "use client";
 
-import { Label } from "@radix-ui/react-label";
+import { Label } from "@/components/ui/label";
 import { SwitchInputProps } from "../../props/CheckboxInputProps";
 import { Switch } from "../switch";
 

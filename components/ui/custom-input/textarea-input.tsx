@@ -13,13 +13,12 @@ const extensions = [json()];
 export const TextAreaInput = (props: TextAreaInputProps) => {
   const { theme } = useTheme();
 
-  const editor = useRef(null);
+  const editor = useRef<HTMLDivElement>(null);
   const { setContainer } = useCodeMirror({
-    container: editor.current,
     extensions,
     value: props.parameter,
     theme: theme === "light" ? xcodeLight : xcodeDark,
-    onChange: (v, _) => {
+    onChange: (v) => {
       try {
         props.change(JSON.parse(v));
       } catch {}

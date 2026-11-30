@@ -5,7 +5,7 @@ export interface TextAreaInputProps
   parameter: string;
   id: string;
   placeholder?: string;
-  change: ( v: string ) => void;
+  change: ( v: unknown ) => void;
   name: string;
   buttons?: JSX.Element[];
 }

@@ -10,7 +10,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Label } from "@radix-ui/react-label";
+import { Label } from "@/components/ui/label";
 import { Eye, EyeClosed } from "lucide-react";
 
 export const PasswordInput = (props: PasswordInputProps) => {

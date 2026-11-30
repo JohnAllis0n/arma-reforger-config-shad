@@ -1,7 +1,7 @@
 "use client";
 
 import { MultiSelectInputProps } from "@/components/props/MultiSelectInputProps";
-import { Label } from "@radix-ui/react-label";
+import { Label } from "@/components/ui/label";
 import { MultiSelect } from "../multi-select";
 
 export const MultiSelectInput = (props: MultiSelectInputProps) => {

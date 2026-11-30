@@ -6,7 +6,7 @@ import { ResetButton } from "@/components/ui/buttons/reset-button";
 import { EditorInput } from "@/components/ui/custom-input/editor-input";
 import { SwitchInput } from "@/components/ui/custom-input/switch-input";
 import { TextAreaInput } from "@/components/ui/custom-input/textarea-input";
-import { Operating } from "@/types/Config";
+import { JoinQueue, Operating } from "@/types/Config";
 
 export const OperatingTable = (props: OperatingTableProps) => {
   return (
@@ -237,8 +237,9 @@ export const OperatingTable = (props: OperatingTableProps) => {
       <TextAreaInput
         name="Disable Navmesh Streaming"
         id="operating.disableNavmeshStreaming"
+        placeholder='null = streaming on, [] = all off, ["Soldiers"] = only listed off'
         parameter={
-          props.config.operating?.disableNavmeshStreaming === null
+          props.config.operating?.disableNavmeshStreaming == null
             ? "null"
             : JSON.stringify(
                 props.config.operating?.disableNavmeshStreaming,
@@ -246,15 +247,20 @@ export const OperatingTable = (props: OperatingTableProps) => {
                 4
               )
         }
-        change={(v) =>
+        change={(v) => {
+          if (
+            v !== null &&
+            !(Array.isArray(v) && v.every((n) => typeof n === "string"))
+          )
+            return;
           props.setConfig({
             ...props.config,
             operating: {
               ...props.config.operating,
-              disableNavmeshStreaming: v.split("\r\n"),
+              disableNavmeshStreaming: v as string[] | null,
             },
-          })
-        }
+          });
+        }}
         buttons={[
           <ResetButton
             key="operating.disableNavmeshStreaming-reset"
@@ -276,67 +282,40 @@ export const OperatingTable = (props: OperatingTableProps) => {
         ]}
       />
       <EditorInput
-        parameter={props.config.operating?.joinQueue}
-        name="Join Queue"
-        key="operating.joinQueue"
+        parameter={props.config.operating?.joinQueue?.maxSize}
+        name="Join Queue Max Size"
         min={0}
+        max={50}
+        key="operating.joinQueue.maxSize"
         change={(v) =>
           props.setConfig({
             ...props.config,
             operating: {
               ...props.config.operating,
-              joinQueue: parseInt(v),
+              joinQueue: {
+                ...props.config.operating?.joinQueue,
+                maxSize: parseInt(v),
+              },
             },
           })
         }
         buttons={[
           <ResetButton
-            key="operating.joinQueue-reset"
+            key="operating.joinQueue.maxSize-reset"
             click={() =>
               props.setConfig({
                 ...props.config,
                 operating: {
                   ...props.config.operating,
-                  joinQueue: new Operating().joinQueue,
+                  joinQueue: new JoinQueue(),
                 },
               })
             }
           />,
           <HelpButton
             parameterName="joinQueue"
-            key="operating.joinQueue-help"
+            key="operating.joinQueue.maxSize-help"
           />,
-        ]}
-      />
-      <EditorInput
-        parameter={props.config.operating?.maxSize}
-        name="Max Size"
-        min={0}
-        max={50}
-        key="operating.maxSize"
-        change={(v) =>
-          props.setConfig({
-            ...props.config,
-            operating: {
-              ...props.config.operating,
-              maxSize: parseInt(v),
-            },
-          })
-        }
-        buttons={[
-          <ResetButton
-            key="operating.maxSize-reset"
-            click={() =>
-              props.setConfig({
-                ...props.config,
-                operating: {
-                  ...props.config.operating,
-                  maxSize: new Operating().maxSize,
-                },
-              })
-            }
-          />,
-          <HelpButton parameterName="maxSize" key="operating.maxSize-help" />,
         ]}
       />
     </>

@@ -13,13 +13,14 @@
 		"password": "changeme_withoutspaces",
 		"permission": "monitor",
 		"blacklist": [],
-		"whitelist": []
+		"whitelist": [],
+		"maxClients": 16
 	},
 	"game": {
 		"name": "Server Name - Mission Name",
 		"password": "",
 		"passwordAdmin": "changeme",
-		"admins" : [
+		"admins": [
 			"76561198200329058"
 		],
 		"scenarioId": "{ECC61978EDCC2B5A}Missions/23_Campaign.conf",
@@ -46,6 +47,23 @@
 				"m_eEditableGameFlags": 6,
 				"m_eDefaultGameFlags": 6,
 				"other": "values"
+			},
+			"persistence": {
+				"autoSaveInterval": 10,
+				"saveRetention": 10,
+				"loadSessionSave": true,
+				"keepSessionSave": false,
+				"hiveId": 0,
+				"databases": {
+					"MyCustomDb": {
+						"preset": "{F128A4430B15EE4F}Configs/Systems/Persistence/Database/JsonSaveGame.conf"
+					}
+				},
+				"storages": {
+					"session": {
+						"database": "MyCustomDb"
+					}
+				}
 			}
 		},
 		"mods": [
@@ -57,16 +75,26 @@
 			{
 				"modId": "59727DAE32981C7D",
 				"name": "Explosive Goats beta",
-				"version": "0.5.42"
+				"version": "0.5.42",
+				"required": false
 			}
-		]
+		],
+		"modsRequiredByDefault": true
 	},
 	"operating": {
 		"lobbyPlayerSynchronise": true,
-		"disableNavmeshStreaming": [{ "name" : "a"}],
+		"disableNavmeshStreaming": [
+			"Soldiers",
+			"BTRlike"
+		],
 		"disableServerShutdown": false,
+		"disableCrashReporter": false,
 		"disableAI": false,
 		"playerSaveTime": 120,
-		"slotReservationTimeout": 60
+		"aiLimit": -1,
+		"slotReservationTimeout": 60,
+		"joinQueue": {
+			"maxSize": 12
+		}
 	}
 }

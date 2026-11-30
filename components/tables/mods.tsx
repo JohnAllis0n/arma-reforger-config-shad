@@ -22,8 +22,9 @@ export const ModsTable = (props: ModsTableProps) => {
               key={index.toString() + "ModID"}
               parameter={mod.modId}
               change={(v) => {
-                const mods = props.config.game?.mods;
-                mods[index].modId = v;
+                const mods = props.config.game.mods.map((m, i) =>
+                  i === index ? { ...m, modId: v } : m
+                );
                 props.setConfig({
                   ...props.config,
                   game: {
@@ -38,8 +39,9 @@ export const ModsTable = (props: ModsTableProps) => {
               key={index.toString() + "ModName"}
               parameter={mod.name}
               change={(v) => {
-                const mods = props.config.game?.mods;
-                mods[index].name = v;
+                const mods = props.config.game.mods.map((m, i) =>
+                  i === index ? { ...m, name: v } : m
+                );
                 props.setConfig({
                   ...props.config,
                   game: {
@@ -55,8 +57,9 @@ export const ModsTable = (props: ModsTableProps) => {
               parameter={mod.version}
               placeholder="Latest"
               change={(v) => {
-                const mods = props.config.game?.mods;
-                mods[index].version = v;
+                const mods = props.config.game.mods.map((m, i) =>
+                  i === index ? { ...m, version: v } : m
+                );
                 props.setConfig({
                   ...props.config,
                   game: {
@@ -69,10 +72,15 @@ export const ModsTable = (props: ModsTableProps) => {
             <SwitchInput
               name="Required"
               key={index.toString() + "Required"}
-              parameter={mod.required}
+              parameter={
+                mod.required ??
+                props.config.game?.modsRequiredByDefault ??
+                true
+              }
               change={(v) => {
-                const mods = props.config.game?.mods;
-                mods[index].required = v;
+                const mods = props.config.game.mods.map((m, i) =>
+                  i === index ? { ...m, required: v } : m
+                );
                 props.setConfig({
                   ...props.config,
                   game: {
@@ -121,9 +129,7 @@ export const ModsTable = (props: ModsTableProps) => {
         key="New-ModName"
         parameter={newMod.name}
         change={(v) => {
-          const mod = newMod;
-          mod.name = v;
-          setNewMod(mod);
+          setNewMod({ ...newMod, name: v });
         }}
       />
       <EditorInput
@@ -132,9 +138,7 @@ export const ModsTable = (props: ModsTableProps) => {
         parameter={newMod.version}
         placeholder="Latest"
         change={(v) => {
-          const mod = newMod;
-          mod.version = v;
-          setNewMod(mod);
+          setNewMod({ ...newMod, version: v });
         }}
       />
       <SwitchInput
@@ -142,9 +146,7 @@ export const ModsTable = (props: ModsTableProps) => {
         key="New-ModRequired"
         parameter={newMod.required}
         change={(v) => {
-          const mod = newMod;
-          mod.required = v;
-          setNewMod(mod);
+          setNewMod({ ...newMod, required: v });
         }}
         buttons={[
           <AddButton

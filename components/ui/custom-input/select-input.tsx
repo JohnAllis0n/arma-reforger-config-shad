@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../select";
-import { Label } from "@radix-ui/react-label";
+import { Label } from "@/components/ui/label";
 
 export const SelectInput = (props: SelectInputProps) => {
   return (

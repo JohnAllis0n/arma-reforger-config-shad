@@ -50,6 +50,15 @@ const GamePropertiesTable = dynamic(
     loading: () => <Loading />,
   }
 );
+const PersistenceTable = dynamic(
+  () =>
+    import("./tables/persistence").then(
+      (persistence) => persistence.PersistenceTable
+    ),
+  {
+    loading: () => <Loading />,
+  }
+);
 const ModsTable = dynamic(
   () => import("./tables/mods").then((mods) => mods.ModsTable),
   {
@@ -63,7 +72,7 @@ export const Editor = (props: EditorProps) => {
       <h3 className="scroll-m-20 font-extrabold tracking-tight lg:text-2xl red">
         {props.current}
       </h3>
-      {props.current === "Base" && (
+      {props.current === "Network" && (
         <BaseTable
           config={props.config}
           setConfig={props.setConfig}
@@ -101,6 +110,12 @@ export const Editor = (props: EditorProps) => {
       )}
       {props.current === "Game Properties" && (
         <GamePropertiesTable
+          config={props.config}
+          setConfig={props.setConfig}
+        />
+      )}
+      {props.current === "Persistence" && (
+        <PersistenceTable
           config={props.config}
           setConfig={props.setConfig}
         />
