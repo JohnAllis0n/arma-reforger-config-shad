@@ -1,15 +1,40 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
-export default function robots (): MetadataRoute.Robots
-{
+export const dynamic = "force-static";
+
+// AI crawlers, blocked from the whole site. Search engines stay allowed.
+const aiBots = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-User",
+  "Claude-SearchBot",
+  "anthropic-ai",
+  "Google-Extended",
+  "Applebot-Extended",
+  "PerplexityBot",
+  "Perplexity-User",
+  "CCBot",
+  "Bytespider",
+  "Meta-ExternalAgent",
+  "Amazonbot",
+  "cohere-ai",
+];
+
+export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: "/private/",
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: "/private/",
+      },
+      {
+        userAgent: aiBots,
+        disallow: "/",
+      },
+    ],
     sitemap: "https://reforger.jallison.co.uk/sitemap.xml",
   };
 }
-
-export const dynamic = "force-static";
